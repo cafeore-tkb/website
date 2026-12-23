@@ -5,9 +5,12 @@ name: Deploy on Webhook from CMS
 
 # このワークフローは、microCMSの内容が更新された際に出るWebhookを受け取ってリビルド＆デプロイを行うものです
 
+# Webhookが届かなかったときは、Actionsの「Run workflow」から手動でも実行できます
+
 on:
   repository_dispatch:
     types: [update]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -15,6 +18,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
       - run: npm ci
       - run: npm run build
         env:
