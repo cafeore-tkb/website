@@ -1,5 +1,15 @@
 # 珈琲・俺 Website
 
+## 記事の更新とデプロイ
+
+サイトは静的ビルドなので、microCMS の内容は再ビルドされた時点でサイトに反映されます。
+
+- `main` への push で、Cloudflare Workers Builds が本番をビルド・デプロイします。
+- microCMS の更新時は、microCMS の Webhook（Cloudflare Workers）が Deploy Hook を呼び出し、`main` を再ビルドします。
+  - Deploy Hook: Cloudflare の Worker `website` の Settings > Builds > Deploy Hooks
+  - Webhook: microCMS の `articles` / `side-banner` / `top-images` それぞれの API設定 > Webhook
+- Deploy Hook の URL を知っていれば誰でもビルドを実行できるため、リポジトリには書かないでください。
+
 ```sh
 npm create astro@latest -- --template basics
 ```
