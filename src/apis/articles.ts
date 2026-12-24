@@ -71,8 +71,11 @@ export async function getAllArticles(
 
   const results = await Promise.all(fetchPromises);
 
-  // 4. contentsを結合してMicroCMSListResponse形式で返す
+  // 4. 全ページの記事を結合し、公開日時の新しい順に並べる
   const allContents = results.flatMap((data) => data.contents);
+  allContents.sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+  );
   return {
     contents: allContents,
     totalCount,
